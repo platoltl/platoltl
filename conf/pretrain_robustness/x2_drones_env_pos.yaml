@@ -1,0 +1,8 @@
+# @package __global__
+
+defaults:
+  # The deployment env: the artifact records its dt, speed limit and `pos` domain, and an env
+  # loading it must match them.
+  - /envs/x2_drones_env/env: x2_drones_env
+  - /envs/x2_drones_env/pretrain_robustness: pos
+  - _self_

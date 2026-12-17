@@ -1,0 +1,13 @@
+# @package __global__
+
+# Finite-horizon eval set, sized for the default single-body world: one body cannot occupy two
+# `pos` spheres, so every subgoal pairing two propositions is cross-type (`_pos_i_ & _rot_j_`);
+# bare singles are kept. At `env.num_bodies > 1` a same-type pair becomes satisfiable, and this
+# set then leaves that untested.
+formulas:
+  - "!_pos_0_ U (_pos_1_ | (_pos_2_ & _rot_2_))"
+  - "F (_pos_0_ & _rot_0_) & (!_pos_1_ U (_pos_2_ & _rot_2_))"
+  - "((_pos_0_ | _pos_1_ | _pos_2_) => F(_pos_3_ & _rot_3_)) U (_pos_4_ & _rot_4_)"
+  - "F (_pos_0_ & F ((_pos_1_ & _rot_1_) & F ((_pos_2_ & _rot_2_) & (!_pos_3_ U (_pos_4_ & _rot_4_)))))"
+  - "!(_pos_0_ | (_pos_1_ & _rot_1_)) U ((_pos_2_ & _rot_2_) & F (_pos_3_ & _rot_3_))"
+  - "F ((_pos_0_ & _rot_1_) & F ((_pos_2_ & _rot_3_) & F ((_pos_4_ & _rot_5_) & F ((_pos_6_ & _rot_7_) & F ((_pos_0_ & _rot_4_) & F ((_pos_1_ & _rot_5_) & F ((_pos_2_ & _rot_6_) & F (_pos_3_ & _rot_7_))))))))"

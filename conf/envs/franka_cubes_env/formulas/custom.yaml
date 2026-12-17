@@ -1,0 +1,26 @@
+# @package __global__
+
+# Single-row custom set for trajectory visualisation, at hand-placed ball positions.
+formulas:
+  # Role flip: visit ball 0 or 1 before the first pick; both are keepouts whenever the cube is
+  # held; cycle balls 2 and 3 with the held cube.
+  - "(!_has_0_ U (_pos_0_ | _pos_1_)) & GF (_has_0_ & _pos_2_) & GF (_has_0_ & _pos_3_) & G !(_has_0_ & (_pos_0_ | _pos_1_))"
+
+fixed_params:
+  # Cycle targets (2, 3) sit inside the corners so the arm reaches them comfortably. Guards
+  # flank the 2<->3 carry line, 0 low on +y and 1 high on -y, each >= 0.15 off the line so a
+  # carried cube clears their 0.07 tolerance with margin.
+  # Draw box is x [0.315, 0.705], y [-0.24, 0.24], z [0.025, 0.44]; keep any pair >= 0.18
+  # apart (keepout).
+  pos:
+    0: [0.51, 0.10, 0.10]
+    1: [0.53, -0.19, 0.34]
+    2: [0.40, -0.16, 0.10]
+    3: [0.62, 0.16, 0.34]
+  # Figure palette: yellow task cube, purple, teal. Pairwise RGB distance >= the 0.7 draw
+  # keepout, so the scene stays inside the training distribution. Index 2 pins the third
+  # palette slot, which sizes the derived alphabet to has: 3 (use `eval.alphabet=formulas`).
+  has:
+    0: [1.0, 0.85, 0.05]
+    1: [0.55, 0.10, 0.85]
+    2: [0.00, 0.65, 0.75]

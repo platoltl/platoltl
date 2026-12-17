@@ -1,0 +1,7 @@
+# @package __global__
+
+# Single-formula set for trajectory-figure rendering. Derived alphabet: {pos: 5}.
+formulas:
+  # Ordered chain: sphere 0, split 1-2, split 2-3, split 3-4. The until is nested inside the
+  # third F, so its guard (spheres 0/1 off-limits) applies only between the 2-3 and 3-4 splits.
+  - "F (_pos_0_ & F ((_pos_1_ & _pos_2_) & F ((_pos_2_ & _pos_3_) & (!(_pos_0_ | _pos_1_) U (_pos_3_ & _pos_4_)))))"

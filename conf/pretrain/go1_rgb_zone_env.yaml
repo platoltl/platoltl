@@ -1,0 +1,5 @@
+# @package __global__
+
+defaults:
+  - /envs/go1_rgb_zone_env/pretrain_controller: go1
+  - _self_

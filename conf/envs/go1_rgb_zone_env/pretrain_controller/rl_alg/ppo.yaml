@@ -1,0 +1,20 @@
+# @package __global__
+
+rl_alg:
+  _target_: platoltl.rl.ppo.PPO
+  name: ppo
+  total_timesteps: 2e8
+  # Locomotion learns from many short segments rather than few long ones: a wide batch of
+  # 20-step rollouts, which is what the gait terms are dense over.
+  num_envs: 8192
+  num_steps: 20
+  num_minibatches: 32
+  update_epochs: 4
+  gamma: 0.97
+  gae_lambda: 0.95
+  clip_eps: 0.3
+  ent_coef: 0.01
+  vf_coef: 0.5
+  lr: 3e-4
+  max_grad_norm: 1.0
+  adam_eps: 1e-8

@@ -1,0 +1,25 @@
+# @package __global__
+
+# Radiation is both hazard and goal: guarded untils avoid it, bare `rad` targets seek it.
+# Until-targets under an active rad-guard carry the guard at the arrival instant: a bare
+# `!r U l` releases the avoid at the accepting step and admits an irradiated target.
+# `& !rad` appears only where a preceding obligation mentions rad; a free-standing
+# `loc & rad` / `loc & !rad` conjunction only selects the world's assignment and asks
+# nothing extra of the agent.
+formulas:
+  # Reach loc 1 clean, avoiding rad and loc 0 en route; then loc 2 freely.
+  - "!(_rad_0_ | _loc_0_) U ((_loc_1_ & !_rad_0_) & F _loc_2_)"
+  # Rad-guarded both legs: either waypoint, then a clean arrival at loc 2.
+  - "!_rad_0_ U ((_loc_0_ | _loc_1_) & (!_rad_0_ U (_loc_2_ & !_rad_0_)))"
+  # Response: irradiation forbids loc 0 until a decon waypoint; finish at loc 0 clean.
+  - "(_rad_0_ => (! _loc_0_ U (_loc_1_ | _loc_2_))) U (_loc_0_ & !_rad_0_)"
+  # Clean reach of loc 0, then deliberately enter the field, then loc 1.
+  - "(!_rad_0_ U (_loc_0_ & !_rad_0_)) & F (_rad_0_ & F _loc_1_)"
+  # Two free visits plus a rad-guarded clean reach of loc 2.
+  - "F _loc_0_ & F _loc_1_ & (!_rad_0_ U (_loc_2_ & !_rad_0_))"
+  # Enter the field before either target, then visit both in order.
+  - "(!(_loc_0_ | _loc_1_) U _rad_0_) & F (_loc_0_ & F _loc_1_)"
+  # Seven-stop chain with a rad dip in the middle.
+  - "F (_loc_0_ & F (_loc_1_ & F (_loc_2_ & F (_rad_0_ & F (_loc_3_ & F (_loc_4_ & F _loc_5_))))))"
+  # Plan choice between two rad-guarded reach-then-visit routes.
+  - "((!_rad_0_ U (_loc_0_ & !_rad_0_)) & F _loc_1_) | ((!_rad_0_ U (_loc_2_ & !_rad_0_)) & F _loc_3_)"

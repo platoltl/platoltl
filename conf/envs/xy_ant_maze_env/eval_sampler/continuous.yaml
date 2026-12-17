@@ -1,0 +1,7 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.xy_ant_maze_env.eval_sampler.make
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    xy: null

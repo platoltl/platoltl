@@ -1,0 +1,27 @@
+# Hydra config for a training run that logs to a file in a structured output directory
+run:
+  dir: runs/${env.name}/${curriculum.path}/${alg.name}/${model.backbone.prop_emb_label}/${rl_alg.name}/${run}
+
+job:
+  chdir: true # Change the working directory to the output directory
+
+# An N-seed run may be trained as several batches into this same directory (see
+# platoltl.utils.run_artifacts), and a second batch would otherwise overwrite both the log (the
+# handler opens in mode "w") and hydra's config snapshot. Scoping by seed_start gives each batch
+# its own log and keeps its config provenance.
+# `run.dir` must NOT be scoped: train and eval both resolve it and have to agree.
+output_subdir: .hydra_s${seed_start}
+
+job_logging:
+  formatters:
+    simple:
+      format: "[%(asctime)s][%(levelname)s] %(message)s"
+      datefmt: "%H:%M:%S"
+  handlers:
+    file:
+      class: logging.FileHandler
+      formatter: simple
+      mode: w
+      # Absolute (like hydra's own default) so it does not depend on whether the
+      # handler is built before or after job.chdir.
+      filename: ${hydra.runtime.output_dir}/train_seed${seed_start}.log

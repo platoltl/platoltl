@@ -1,0 +1,14 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/go1_rgb_zone_env/env: go1_rgb_zone_env
+  - /envs/go1_rgb_zone_env/backbone: struct_ltl
+  - /envs/go1_rgb_zone_env/curriculum: continuous
+  - /envs/go1_rgb_zone_env/env_net: rgb_lidar_convnet
+  - /envs/go1_rgb_zone_env/eval_sampler: continuous
+  - /envs/go1_rgb_zone_env/formulas: finite
+  - /envs/go1_rgb_zone_env/prop_emb: plato
+  - /envs/go1_rgb_zone_env/rl_alg: ppo
+  - /envs/go1_rgb_zone_env/reward_shaping: disabled
+  - _self_

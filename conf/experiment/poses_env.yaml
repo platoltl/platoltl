@@ -1,0 +1,14 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/poses_env/env: poses_env
+  - /envs/poses_env/backbone: struct_ltl
+  - /envs/poses_env/curriculum: continuous
+  - /envs/poses_env/env_net: mlp
+  - /envs/poses_env/eval_sampler: continuous
+  - /envs/poses_env/formulas: finite
+  - /envs/poses_env/prop_emb: plato
+  - /envs/poses_env/rl_alg: ppo
+  - /envs/poses_env/reward_shaping: disabled
+  - _self_

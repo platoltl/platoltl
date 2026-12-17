@@ -1,0 +1,52 @@
+# @package __global__
+
+env:
+  name: FrankaCubesEnv
+  # Cube stock. `num_colors` is `has`'s supply, so it bounds how many colours a task may name;
+  # the surplus over `alphabet_counts.has` is distractor stock. `cubes_per_color` widens the world
+  # without widening the alphabet, and the two multiply into the number of simulated free bodies.
+  num_colors: 3
+  cubes_per_color: 1
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set. Every predicate caps at 1 -- there
+  # is one gripper -- so no task may conjoin two instances of the same predicate.
+  alphabet_counts:
+    pos: 4
+    rot: 4
+    has: 2
+  exteroception: partial
+  # Ablation switches, at the values the environment ships with. `mask_inert_gripper_action` off
+  # scores the gripper commands the dwell discards. `camera_blind_when_empty` blinds the camera only
+  # where the gripper is shut on nothing -- a forming grasp and any carry must still see.
+  mask_inert_gripper_action: true
+  camera_blind_when_empty: true
+  # On, the observation reports the acquisition test alongside the hold flag. Widens the arm block
+  # by one, so a checkpoint does not load across a change to this key.
+  observe_graspable: true
+  # Training horizon.
+  max_steps_in_episode: 1000
+  # Truncate after this many consecutive steps without task progress; null is off. The eval
+  # configs keep it off.
+  progress_timeout: null
+  # Pin an acquired cube to the hand until the gripper opens, standing in for the stiction MuJoCo's
+  # friction model does not have. Off: a grasp is kept by the pads alone.
+  freeze_grasped_cube: true
+  # Which MJX implementation steps the physics. warp (MuJoCo-Warp CUDA kernels) is GPU-only;
+  # CPU work (tests, precompute) runs jax.
+  mjx_impl: warp
+  # Warp contact budgets; 0 derives each from the cube count and the entry point's realised
+  # world count (seeds*envs in training, episodes*chunks in eval). Set only to override.
+  naconmax: 0
+  njmax: 0
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 2e8
+  num_envs: 2048
+
+save_freq: 1e6

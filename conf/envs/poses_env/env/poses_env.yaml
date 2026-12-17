@@ -1,0 +1,28 @@
+# @package __global__
+
+env:
+  name: PosesEnv
+  # How many bodies share the world. Also each predicate's `cap`, so it bounds how many instances
+  # of one predicate a task may require to hold at the same instant.
+  num_bodies: 1
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set. Counting a predicate 0 drops it
+  # from the alphabet while the bodies keep carrying that part of their pose.
+  alphabet_counts:
+    pos: 5
+    rot: 5
+  exteroception: partial
+  max_steps_in_episode: 1000
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 1e8
+  num_envs: 2048
+
+save_freq: 1e6

@@ -1,0 +1,12 @@
+# @package __global__
+
+formulas:
+  - "F (_at_0_ & (!_at_1_ U _at_2_)) & F _at_3_"
+  - "(F _at_0_) & (!_at_0_ U (_at_1_ & F _at_2_))"
+  - "F (_at_0_ | _at_1_) & F _at_2_ & F _at_3_"
+  - "!(_at_0_ | _at_1_) U (_at_2_ & F _at_3_)"
+  - "!_at_0_ U ((_at_1_ | _at_2_) & (!_at_0_ U _at_3_))"
+  - "((_at_0_ | _at_1_) => (!_at_2_ U _at_3_)) U _at_2_"
+  - "F (_at_0_ & X F (_at_1_ & X F (_at_2_ & X F (_at_3_ & X F (_at_2_ & X F(_at_0_ & X F (_at_3_ & X F (_at_1_ & X F (_at_3_ & X F(_at_1_ & X F (_at_2_ & X F _at_0_)))))))))))"
+  # - "F (_at_0_ & F (_at_1_ & F (_at_2_ & F (_at_3_ & F (_at_2_ & F(_at_0_ & F (_at_3_ & F (_at_1_ & F (_at_3_ & F(_at_1_ & F (_at_2_ & F _at_0_)))))))))))"
+  - "(! _at_1_ U (_at_0_ & (! _at_2_ U (_at_1_ & (! _at_3_ U (_at_2_ & (!_at_0_ U (_at_3_ & (! _at_2_ U (_at_0_ & (! _at_1_ U (_at_2_ & (! _at_3_ U (_at_1_ & (!_at_0_ U _at_3_)))))))))))))))"

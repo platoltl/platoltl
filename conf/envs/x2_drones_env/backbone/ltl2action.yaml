@@ -1,0 +1,21 @@
+# @package __global__
+
+defaults:
+  - /alg: ltl2action
+  - _self_
+
+model:
+  actor:
+    # The formula closure has no epsilon transition, so the actor must emit the bare env action.
+    use_epsilon: false
+  backbone:
+    _target_: platoltl.alg.ltl2action.backbone.LTL2ActionBackbone
+    _recursive_: false
+    deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+    normalize_goal_params: false
+    rgcn:
+      _target_: platoltl.networks.rgcn.RGCN
+      deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+      embedding_dim: 32
+      num_layers: 8
+      activation: ${act:tanh}

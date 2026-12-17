@@ -1,0 +1,7 @@
+# @package __global__
+# Automaton-based PBRS (Icarte et al. 2022, §4.4), collapsed to the committed reach-avoid
+# sequence: Φ = -γ^(d-1) over the remaining sequence transitions, applied unscaled. Reads no
+# margins, so the calibration and combinator keys of `enabled` do not apply.
+reward_shaping:
+  enabled: true
+  mode: automaton

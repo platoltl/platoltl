@@ -1,0 +1,51 @@
+defaults:
+  - experiment: go1_rgb_zone_env.yaml
+  - hydra: simple
+  - _self_
+run: tmp
+
+env:
+  max_steps_in_episode: 500
+
+eval:
+  # `declared` sizes the alphabet from `env.alphabet_counts`, matching what the models trained
+  # with; `formulas` sizes it to the formula set. See `platoltl.utils.hydra_utils.resolve_alphabet_counts`.
+  alphabet: declared
+  model_index: 0
+  num_episodes: 8
+  greedy: true
+  models_per_batch: all
+  formulas_per_batch: all
+  episodes_per_batch: all
+
+replay: false
+render:
+  frames_per_step: 3
+  pause_between_episodes: 0.5
+  # Keyword arguments for the environment's renderer, e.g. `screen_size`, `camera_distance`.
+  renderer: {}
+
+# Write the episodes to an mp4 instead of replaying them in a window. Needs ffmpeg, and a
+# video driver but not a visible window (`SDL_VIDEODRIVER=dummy`, plus `MUJOCO_GL=egl` where
+# there is no display).
+record:
+  enabled: true
+  path: videos/video.mp4
+  num_episodes: 4
+  successful_only: false
+  frames_per_step: 1
+  # Playback rate relative to the simulated clock. `fps` overrides it outright; an env whose
+  # params declare no `dt` sets `record.steps_per_second` in its experiment config instead.
+  speed: 1.0
+  fps: null
+  hold_frames: 15
+  # Renderer processes; >1 encodes the clip in parallel segments concatenated losslessly.
+  workers: 4
+  # x264 encoder preset; slower presets shrink the file at the same quality.
+  preset: veryfast
+
+plot: false
+plotting:
+  rows: 2
+  cols: 4
+  save: false

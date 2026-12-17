@@ -1,0 +1,14 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/xy_ant_maze_env/env: xy_ant_maze_env
+  - /envs/xy_ant_maze_env/backbone: struct_ltl
+  - /envs/xy_ant_maze_env/curriculum: reach_avoid
+  - /envs/xy_ant_maze_env/env_net: mlp
+  - /envs/xy_ant_maze_env/eval_sampler: continuous
+  - /envs/xy_ant_maze_env/formulas: finite
+  - /envs/xy_ant_maze_env/prop_emb: plato
+  - /envs/xy_ant_maze_env/rl_alg: ppo
+  - /envs/xy_ant_maze_env/reward_shaping: disabled
+  - _self_

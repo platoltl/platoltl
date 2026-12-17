@@ -1,0 +1,21 @@
+# @package __global__
+
+# Infinite-horizon (Buchi / GF) eval set. The only predicate is `pos`, so a subgoal pairing two
+# propositions asks the swarm to split across two spheres and needs `env.num_bodies >= 2`. Names
+# 6 pos instances, matching the finite set: naive/siams need models trained at pos >= 6.
+# `return` here is the accumulated accepting-visit count, not a 0/1 success rate. Every recurrent
+# obligation names more targets than one width-2 letter can hold, so no formula admits an
+# accepting self-loop and visits count patrol cycles, not steps parked in a satisfying pose.
+formulas:
+  # Six-sphere patrol.
+  - "G F _pos_0_ & G F _pos_1_ & G F _pos_2_ & G F _pos_3_ & G F _pos_4_ & G F _pos_5_"
+  # Patrol a split and a sphere under two standing keepouts.
+  - "G F (_pos_0_ & _pos_1_) & G F _pos_2_ & G !(_pos_3_ | _pos_4_)"
+  # Ordered lap 0-1-2-1-0, each stop strictly later, under a standing keepout.
+  - "G F (_pos_0_ & X F (_pos_1_ & X F (_pos_2_ & X F (_pos_1_ & X F _pos_0_)))) & G !_pos_3_"
+  # Two split patrols plus a one-off finite tour, under a standing keepout.
+  - "G F (_pos_0_ & _pos_1_) & G F (_pos_2_ & _pos_3_) & F (_pos_4_ & F (_pos_0_ & F _pos_2_)) & G !_pos_5_"
+  # Three-sphere patrol; entering sphere 3 or 4 forbids sphere 0 until sphere 1.
+  - "G F _pos_0_ & G F _pos_1_ & G F _pos_2_ & G ((_pos_3_ | _pos_4_) => !_pos_0_ U _pos_1_)"
+  # Two split patrols that must never co-occupy spheres 0 and 2.
+  - "G F (_pos_0_ & _pos_1_) & G F (_pos_2_ & _pos_3_) & G !(_pos_0_ & _pos_2_)"

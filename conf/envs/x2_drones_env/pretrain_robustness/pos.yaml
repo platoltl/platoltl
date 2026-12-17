@@ -1,0 +1,36 @@
+# @package __global__
+
+predicate: pos
+# Where the artifact is written, relative to data/. The string `env.pos_metric_path` names.
+out: X2DronesEnv/robustness/pos.eqx
+feature_layout: platoltl.environments.x2_drones_env.pos_metric.POS_FEATURE_LAYOUT
+deployment:
+  _target_: platoltl.environments.x2_drones_env.pos_metric.pos_deployment
+
+collect:
+  _target_: platoltl.environments.x2_drones_env.pos_metric.collect_pos_data
+  num_rollouts: 65536
+  chunk: 8192
+  # Expert steps after the prefix; rollouts that have not entered by then are dropped.
+  horizon: 200
+  prefix_max: 60
+  no_prefix_frac: 0.25
+  ou_theta: 1.0
+  ou_sigma: 1.2
+  cruise_frac: 0.3
+  near_frac: 0.5
+  # Metres beyond the ball's radius a near spawn may start.
+  near_band: 4.0
+  # Expert braking profile; see `expert.pos_expert_action`.
+  brake_accel: 2.0
+  stop_gain: 1.5
+
+fit:
+  width: 256
+  depth: 3
+  # Seconds the regression target is divided by.
+  t_norm: 5.0
+  steps: 30000
+  batch: 8192
+  lr: 0.001
+  holdout: 0.1

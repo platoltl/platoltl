@@ -1,0 +1,12 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.rgb_xy_warehouse_env.curriculum.make
+  path: continuous
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    rgb: null
+    pos: null

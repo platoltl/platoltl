@@ -1,0 +1,28 @@
+# @package __global__
+# Potential-based reward shaping.
+reward_shaping:
+  enabled: true
+  scale_reach: 0.4
+  scale_avoid: 0.1
+  reach_same_seq: false
+  conj_smoothing: 0.0
+  disj_smoothing: 0.0
+  cap_potentials: false
+  # Stage `has` -- the one predicate this env declares `persistent` -- ahead of a clause's other
+  # literals: until a cube is held, `pos`/`rot` contribute nothing. Ungated, the field for
+  # `has & pos` peaks away from the cube, at a stationary point the policy parks at without ever
+  # attempting a grasp.
+  persistence_gating: true
+  # Where the two phases' ranges meet: the head owns [-1, -split], the tail [-split, 0]. Gradient
+  # is allocated the same way, (1 - split) to the approach and split to the carry.
+  persistence_split: 0.5
+rl_alg:
+  kappa_q: 0.1
+  kappa_lambda: 0.03
+  kappa_min: 0.1
+  kappa_max: 10.0
+  kappa_n_min: 1
+  calibrate_g_tilde: true
+  calibrate_kappa: true
+model:
+  use_sparse_critic: false

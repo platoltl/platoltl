@@ -1,0 +1,13 @@
+# @package __global__
+
+formulas:
+  - "GF _xy_0_ & GF _xy_1_ & GF _xy_2_"
+  - "GF (_has_0_ & F !_has_0_) & GF (_has_1_ & F !_has_1_) & G !_xy_0_"
+  - "F (_has_0_ & _xy_0_ & (_xy_0_ U (!_has_0_ & _xy_0_))) & GF _xy_1_ & GF _xy_2_"
+  - "GF (_has_0_ & _xy_0_ & (_xy_0_ U (!_has_0_ & _xy_0_))) & GF (_has_1_ & _xy_1_ & (_xy_1_ U (!_has_1_ & _xy_1_)))"
+  - "FG _xy_0_"
+  - "F (_has_0_ & _xy_0_ & (_xy_0_ U (!_has_0_ & _xy_0_))) & FG _xy_0_"
+  - "FG (_has_0_ & _xy_0_)"
+  - "FG (_has_0_ & _xy_0_) & G!_xy_1_ & G!_has_1_"
+  - "G ((_xy_0_ | _xy_1_) => F _xy_2_) & FG (_has_0_ | _has_1_)"
+  - "FG _has_0_ & G (_has_1_ => F (_xy_0_ & !_has_0_))"

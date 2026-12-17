@@ -1,0 +1,19 @@
+# @package __global__
+
+defaults:
+  - /alg: deep_ltl
+  - _self_
+
+model:
+  backbone:
+    _target_: platoltl.alg.deep_ltl.backbone.DeepLTLBackbone
+    _recursive_: false
+    deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+    normalize_goal_params: false
+    sequence:
+      embedding_dim: 32
+      deep_sets:
+        _target_: platoltl.networks.deep_sets.DeepSets
+        hidden_sizes: [64, 64]
+        out_size: 32
+        activation: ${act:relu}

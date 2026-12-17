@@ -1,0 +1,22 @@
+# @package __global__
+
+# Finite-horizon eval set over the single predicate `xy`. One torso holds at most one goal at a
+# time (`cap` 1), so no subgoal conjoins two goals. Names 6 xy instances: prop_emb modes that size
+# a parameter vector to the alphabet (naive, siams) need models trained at xy >= 6.
+formulas:
+  # Guarded reach: goal 1 or 2, keeping out of goal 0.
+  - "!_xy_0_ U (_xy_1_ | _xy_2_)"
+  # Reach goal 3 under two standing keepouts; visit goal 0 at any time.
+  - "F _xy_0_ & (!(_xy_1_ | _xy_2_) U _xy_3_)"
+  # Response until goal 3: touching any of goals 0-2 obliges a later visit to goal 4.
+  - "((_xy_0_ | _xy_1_ | _xy_2_) => F _xy_4_) U _xy_3_"
+  # Chain 0, 1, 2, then goal 3 keeping out of goals 0 and 1.
+  - "F (_xy_0_ & F (_xy_1_ & F (_xy_2_ & (!(_xy_0_ | _xy_1_) U _xy_3_))))"
+  # Reach goal 3 keeping out of goals 0 and 1, then goals 4 and 5 in order.
+  - "!(_xy_0_ | _xy_1_) U (_xy_3_ & F (_xy_4_ & F _xy_5_))"
+  # Eight-stop chain over all six goals, revisiting 0 and 2.
+  - "F (_xy_0_ & F (_xy_1_ & F (_xy_2_ & F (_xy_5_ & F (_xy_3_ & F (_xy_4_ & F (_xy_0_ & F _xy_2_)))))))"
+  # Plan choice: route via 1 then 2, or via 3 then 4, avoiding goal 0 until entry.
+  - "(!_xy_0_ U (_xy_1_ & F _xy_2_)) | (!_xy_0_ U (_xy_3_ & F _xy_4_))"
+  # Reach goal 2 keeping out of goals 0 and 1, then visit 0 and 1 in order.
+  - "(!(_xy_0_ | _xy_1_) U _xy_2_) & F (_xy_0_ & F _xy_1_)"

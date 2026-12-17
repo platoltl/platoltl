@@ -1,0 +1,6 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: placeholder
+    prop_emb_label: naive

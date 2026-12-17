@@ -1,0 +1,14 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/rgb_xy_warehouse_env/env: rgb_xy_warehouse_env
+  - /envs/rgb_xy_warehouse_env/backbone: struct_ltl
+  - /envs/rgb_xy_warehouse_env/curriculum: continuous
+  - /envs/rgb_xy_warehouse_env/env_net: rgb_lidar_convnet
+  - /envs/rgb_xy_warehouse_env/eval_sampler: continuous
+  - /envs/rgb_xy_warehouse_env/formulas: finite
+  - /envs/rgb_xy_warehouse_env/prop_emb: plato
+  - /envs/rgb_xy_warehouse_env/rl_alg: ppo
+  - /envs/rgb_xy_warehouse_env/reward_shaping: disabled
+  - _self_

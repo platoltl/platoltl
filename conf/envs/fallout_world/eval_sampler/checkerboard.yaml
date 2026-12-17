@@ -1,0 +1,12 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.fallout_world.eval_sampler.make
+  datasets:
+    thr:
+      - _target_: platoltl.environments.datasets.Grid
+        n: 13
+        parity: 0
+    coord:
+      - _target_: platoltl.environments.datasets.Grid
+        parity: 0

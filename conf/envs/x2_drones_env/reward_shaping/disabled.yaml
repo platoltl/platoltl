@@ -1,0 +1,4 @@
+# @package __global__
+# The wrapper returns the un-shaped sparse reward, and no model carries a sparse head.
+reward_shaping:
+  enabled: false

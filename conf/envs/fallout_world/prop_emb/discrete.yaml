@@ -1,0 +1,14 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: discrete
+    prop_emb_label: discrete
+    discrete:
+      # Bin centres, one pipeline per domain. Rows multiply across a predicate's arguments.
+      bins:
+        thr:
+          - _target_: platoltl.environments.datasets.Grid
+            n: 13
+        coord:
+          - _target_: platoltl.environments.datasets.Grid

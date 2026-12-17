@@ -1,0 +1,20 @@
+# @package __global__
+
+# Placing rows of the finite benchmark: set-down is `F ((has & p) & (p U (!has & p)))` — reach the
+# bay holding the cube, then stay in the bay through the release. Only bay z is pinned, to keep
+# bays on the table (a free draw can land mid-air); x/y draw freely and rot is never pinned.
+# Derived alphabet: {pos: 2, rot: 0, has: 2}.
+formulas:
+  # Two-object sort: colour 0 to bay A, colour 1 to bay B, order free.
+  - "F ((_has_0_ & _pos_0_) & (_pos_0_ U (!_has_0_ & _pos_0_))) & F ((_has_1_ & _pos_1_) & (_pos_1_ U (!_has_1_ & _pos_1_)))"
+  # Relocation: place at bay A, re-pick the same colour, place at bay B.
+  - "F ((_has_0_ & _pos_0_) & (_pos_0_ U ((!_has_0_ & _pos_0_) & F ((_has_0_ & _pos_1_) & (_pos_1_ U (!_has_0_ & _pos_1_))))))"
+  # Place-either: set the cube down in bay A or bay B; disjoint bays force committing to one
+  # through the release.
+  - "F ((_has_0_ & (_pos_0_ | _pos_1_)) & ((_pos_0_ | _pos_1_) U (!_has_0_ & (_pos_0_ | _pos_1_))))"
+
+fixed_params:
+  # z = 0.025 is the resting-cube floor face; the draw keeps the two bays a keepout apart in xy.
+  pos:
+    0: [null, null, 0.025]
+    1: [null, null, 0.025]

@@ -1,0 +1,6 @@
+# @package __global__
+
+# Single-formula set for trajectory-figure rendering. Derived alphabet: {at: 3}.
+formulas:
+  # Tour zone 1 then zone 2, then settle in zone 0 for good.
+  - "FG _at_0_ & F (_at_1_ & F _at_2_)"

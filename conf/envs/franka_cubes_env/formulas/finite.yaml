@@ -1,0 +1,17 @@
+# @package __global__
+
+# Finite-horizon eval set, free-drawn instances only; placing rows live in `finite_place`, which
+# pins its bays. Every predicate caps at 1, so a conjunction pairs distinct predicates, never two
+# instances of one. Derived alphabet: {pos: 4, rot: 2, has: 1}.
+formulas:
+  # Chain demo: pos and rot legs interleaved, never conjuncted; the final lap revisits
+  # earlier targets, so a visited goal is not spent.
+  - "F (_pos_0_ & F (_rot_0_ & F (_pos_1_ & F (_pos_2_ & F (_rot_1_ & F (_pos_3_ & F (_pos_0_ & F (_rot_0_ & F _pos_2_))))))))"
+  # Guarded delivery: a standing keepout during fetch and carry.
+  - "!_pos_0_ U (_pos_1_ & _has_0_)"
+  # Carry tour ending in the has & pos & rot three-way arrival.
+  - "F (_has_0_ & F ((_pos_0_ & _has_0_) & F (_pos_1_ & _rot_0_ & _has_0_)))"
+  # Oriented carry: reorient the held cube twice, then deliver to either drop zone.
+  - "F ((_has_0_ & _rot_0_) & F ((_has_0_ & _rot_1_) & F (_has_0_ & (_pos_0_ | _pos_1_))))"
+  # Phased avoids: keepout p0 until the pick, keepout p1 until the delivery.
+  - "!_pos_0_ U (_has_0_ & (!_pos_1_ U (_pos_2_ & _has_0_)))"

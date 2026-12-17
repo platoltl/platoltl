@@ -1,0 +1,42 @@
+# @package __global__
+
+env:
+  name: X2DronesEnv
+  # How many drones share the world. Also each predicate's `cap`, so it bounds how many instances
+  # of one predicate a task may require to hold at the same instant.
+  num_bodies: 2
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set. `rot` is 0, which drops it from the
+  # alphabet: a quadrotor's roll and pitch are slaved to its velocity command, so it cannot hold a
+  # commanded attitude. Raising it above 0 is an error, not a wider task.
+  alphabet_counts:
+    pos: 6
+    rot: 0
+  exteroception: partial
+  # Top speed, m/s. Bounded by braking distance against the clearance `spawn_margin` leaves to the
+  # walls, not by the controller; raising it needs those margins to move too.
+  max_lin_vel: 4.0
+  # Whether each drone observes how near it is to a wall and to its nearest neighbour, as an
+  # exponential field on the clearance each termination fires on. Changes the observation width,
+  # so a model trained under one setting does not load under the other.
+  observe_proximity: true
+  # Sharpness of those two fields, per metre. Ignored unless `observe_proximity`.
+  wall_proximity_sharpness: 1.0
+  separation_proximity_sharpness: 0.75
+  # Learned `pos` robustness artifact, relative to data/; null shapes with the hand distance margin.
+  # Written by scripts/train/pretrain_robustness.py (X2DronesEnv/robustness/pos.eqx).
+  pos_metric_path: null
+  max_steps_in_episode: 1000
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 1e8
+  num_envs: 2048
+
+save_freq: 1e6

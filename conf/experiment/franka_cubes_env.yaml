@@ -1,0 +1,16 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/franka_cubes_env/env: franka_cubes_env
+  - /envs/franka_cubes_env/backbone: struct_ltl
+  # Reach-avoid only: the reach-stay rungs are held back until the arm's reach-stay failure
+  # modes are understood.
+  - /envs/franka_cubes_env/curriculum: reach_avoid
+  - /envs/franka_cubes_env/env_net: mlp
+  - /envs/franka_cubes_env/eval_sampler: continuous
+  - /envs/franka_cubes_env/formulas: finite
+  - /envs/franka_cubes_env/prop_emb: plato
+  - /envs/franka_cubes_env/rl_alg: ppo
+  - /envs/franka_cubes_env/reward_shaping: disabled
+  - _self_

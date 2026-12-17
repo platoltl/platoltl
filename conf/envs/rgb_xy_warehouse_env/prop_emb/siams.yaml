@@ -1,0 +1,9 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: placeholder
+    prop_emb_label: siams
+  env_net:
+    siams: true
+    siams_film_hidden_sizes: [512]

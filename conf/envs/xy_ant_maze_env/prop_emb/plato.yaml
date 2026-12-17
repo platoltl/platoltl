@@ -1,0 +1,11 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: pred_inst
+    prop_emb_label: plato
+    pred_inst:
+      # One MLP per predicate type; the alphabet says which predicates exist, this says net size.
+      net:
+        hidden_sizes: [32]
+        activation: ${act:relu}

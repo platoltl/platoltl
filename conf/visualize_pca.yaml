@@ -1,0 +1,21 @@
+defaults:
+  - experiment: go1_rgb_zone_env.yaml
+  - hydra: simple
+  - _self_
+
+run: tmp
+
+eval:
+  model_index: 0
+
+pca:
+  # Points per predicate cloud, drawn from the env's sampler; independent of instance counts.
+  num_draws: 1024
+
+plotting:
+  save: false
+  legend: true
+  # Camera for the combined figure; diagonal, so no predicate's cluster hides behind another's.
+  view:
+    elev: 45
+    azim: -60

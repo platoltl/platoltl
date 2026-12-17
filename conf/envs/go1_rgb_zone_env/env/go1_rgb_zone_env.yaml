@@ -1,0 +1,28 @@
+# @package __global__
+
+env:
+  name: Go1RGBZoneEnv
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set.
+  alphabet_counts:
+    at: 4
+  exteroception: rgb_lidar
+  # Weights for the locomotion policy the LTL policy commands, written by
+  # scripts/train/pretrain_controller.py. Relative to data/; null stands the robot still, so no task
+  # is learnable.
+  controller_path: Go1RGBZoneEnv/controllers/go1.eqx
+  max_steps_in_episode: 1000
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 1e8
+  # `total_timesteps` is the aggregate across envs, so this divides the gradient-update count.
+  num_envs: 2048
+
+save_freq: 1e6

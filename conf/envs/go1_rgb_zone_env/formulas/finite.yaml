@@ -1,0 +1,20 @@
+# @package __global__
+
+formulas:
+  # Reach zone 0, then zone 2 keeping clear of zone 1; visit zone 3 independently.
+  - "F (_at_0_ & (!_at_1_ U _at_2_)) & F _at_3_"
+  # Visit-before ordering: zone 1 must precede zone 0, with zone 2 after zone 1.
+  - "(F _at_0_) & (!_at_0_ U (_at_1_ & F _at_2_))"
+  # Disjunctive stop plus two must-visits, order free.
+  - "F (_at_0_ | _at_1_) & F _at_2_ & F _at_3_"
+  # Two standing keepouts until zone 2, then zone 3.
+  - "!(_at_0_ | _at_1_) U (_at_2_ & F _at_3_)"
+  # Keepout zone 0 throughout: reach either waypoint, then zone 3.
+  - "!_at_0_ U ((_at_1_ | _at_2_) & (!_at_0_ U _at_3_))"
+  # Response: reach zone 2, but touching zone 0 or 1 first forces zone 3 before it.
+  - "((_at_0_ | _at_1_) => (!_at_2_ U _at_3_)) U _at_2_"
+  # Twelve-stop tour with revisits, each stop strictly later than the last.
+  - "F (_at_0_ & X F (_at_1_ & X F (_at_2_ & X F (_at_3_ & X F (_at_2_ & X F(_at_0_ & X F (_at_3_ & X F (_at_1_ & X F (_at_3_ & X F(_at_1_ & X F (_at_2_ & X F _at_0_)))))))))))"
+  # - "F (_at_0_ & F (_at_1_ & F (_at_2_ & F (_at_3_ & F (_at_2_ & F(_at_0_ & F (_at_3_ & F (_at_1_ & F (_at_3_ & F(_at_1_ & F (_at_2_ & F _at_0_)))))))))))"
+  # Eight-leg ordered tour with revisits, every leg under a keepout on another zone.
+  - "(! _at_0_ U (_at_1_ & (! _at_2_ U (_at_0_ & (! _at_3_ U (_at_2_ & (!_at_1_ U (_at_3_ & (! _at_2_ U (_at_1_ & (! _at_0_ U (_at_2_ & (! _at_3_ U (_at_0_ & (!_at_1_ U _at_3_)))))))))))))))"

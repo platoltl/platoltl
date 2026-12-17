@@ -1,0 +1,10 @@
+name: ltl2action
+
+wrap_env:
+  _target_: platoltl.alg.ltl2action.wrappers.utils.wrap_env
+
+agent:
+  _target_: platoltl.eval.agent.Agent.instantiate
+
+preprocess_formulas:
+  _target_: platoltl.alg.ltl2action.closure.utils.preprocessing.preprocess_formulas

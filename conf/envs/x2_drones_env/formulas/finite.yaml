@@ -1,0 +1,23 @@
+# @package __global__
+
+# Finite-horizon eval set. The only predicate is `pos`; a subgoal pairing two propositions
+# asks the swarm to split across two spheres and needs `env.num_bodies >= 2`. Names 6 pos
+# instances, above the training default of 5: prop_emb modes that size a parameter vector
+# to the alphabet (naive, siams) need models trained at pos >= 6.
+formulas:
+  # Guarded reach: sphere 1, or a split across 2 and 3, keeping out of sphere 0.
+  - "!_pos_0_ U (_pos_1_ | (_pos_2_ & _pos_3_))"
+  # Reach sphere 3 under two standing keepouts; visit sphere 0 at any time.
+  - "F _pos_0_ & (!(_pos_1_ | _pos_2_) U _pos_3_)"
+  # Response until the 2-and-3 split: touching any of spheres 0-2 obliges a 3-and-4 split.
+  - "((_pos_0_ | _pos_1_ | _pos_2_) => F (_pos_3_ & _pos_4_)) U (_pos_2_ & _pos_3_)"
+  # Chain of splits: sphere 0, split 1-2, split 2-3, then a guarded split 3-4.
+  - "F (_pos_0_ & F ((_pos_1_ & _pos_2_) & F ((_pos_2_ & _pos_3_) & (!(_pos_0_ | _pos_1_) U (_pos_3_ & _pos_4_)))))"
+  # Two chained splits; the keepout includes a joint 2-and-3 condition, not just spheres.
+  - "!(_pos_0_ | _pos_1_ | (_pos_2_ & _pos_3_)) U ((_pos_3_ & _pos_4_) & F (_pos_4_ & _pos_5_))"
+  # Eight-stop chain with revisits.
+  - "F (_pos_0_ & F (_pos_1_ & F (_pos_2_ & F (_pos_3_ & F (_pos_4_ & F (_pos_0_ & F (_pos_2_ & F _pos_4_)))))))"
+  # Plan choice: route via 1 then 2, or via 3 then 4, avoiding sphere 0 until entry.
+  - "(!_pos_0_ U (_pos_1_ & F _pos_2_)) | (!_pos_0_ U (_pos_3_ & F _pos_4_))"
+  # Reach sphere 2 keeping out of 0 and 1, then split across exactly those two.
+  - "(!(_pos_0_ | _pos_1_) U _pos_2_) & F (_pos_0_ & _pos_1_)"

@@ -1,0 +1,16 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.x2_drones_env.curriculum.make
+  # Ends the ladder at stage 5; stage 5's sample count differs from the standard ladder's, so
+  # this needs its own `path` rather than sharing `continuous`'s bank.
+  reach_avoid_only: true
+  path: reach_avoid
+  stages_to_include: null
+  thresholds: null
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    # `rot` is named even though the alphabet counts it 0: a count of 0 drops the propositions, not
+    # the declared domain.
+    pos: null
+    rot: null

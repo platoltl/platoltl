@@ -1,0 +1,5 @@
+# @package __global__
+# Automaton-based PBRS (Icarte et al. 2022, §4.4).
+reward_shaping:
+  enabled: true
+  mode: automaton

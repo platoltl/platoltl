@@ -1,0 +1,12 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.fallout_world.eval_sampler.make
+  # The same two datasets the `continuous` curriculum draws from; nothing is held back, so unlike
+  # `checkerboard` there is no `_unseen` counterpart.
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    thr: null
+    # `coord` is integral and spans the grid, so the whole domain is already every cell; a `Grid`
+    # here would restate the world's size.
+    coord: null

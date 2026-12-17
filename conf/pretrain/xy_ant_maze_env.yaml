@@ -1,0 +1,5 @@
+# @package __global__
+
+defaults:
+  - /envs/xy_ant_maze_env/pretrain_controller: ant
+  - _self_

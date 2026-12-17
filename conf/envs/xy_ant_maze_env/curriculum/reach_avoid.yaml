@@ -1,0 +1,12 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.xy_ant_maze_env.curriculum.make
+  # Ends the ladder at stage 5, so it needs its own `path` rather than sharing `continuous`'s bank.
+  reach_avoid_only: true
+  path: reach_avoid
+  stages_to_include: null
+  thresholds: null
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    xy: null

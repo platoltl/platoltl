@@ -1,0 +1,14 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.go1_rgb_zone_env.curriculum.make
+  # Ends the ladder at stage 5; stage 5's sample count differs from the standard ladder's, so
+  # this needs its own `path` rather than sharing `continuous`'s bank.
+  reach_avoid_only: true
+  zone_rgb_offset: 0.0
+  path: reach_avoid
+  stages_to_include: null
+  thresholds: null
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    rgb: null

@@ -1,0 +1,8 @@
+defaults:
+  - pretrain: go1_rgb_zone_env
+  - hydra: simple
+  - _self_
+
+seed: 0
+# Environment steps between progress lines.
+log_every: 2e6

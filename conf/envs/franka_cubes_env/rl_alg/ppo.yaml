@@ -1,0 +1,56 @@
+# @package __global__
+
+model:
+  _target_: platoltl.rl.ppo_model.PPOModel
+  _recursive_: false
+  actor:
+    _target_: platoltl.rl.actor.composite_actor.CompositeActor
+    hidden_sizes: [512, 512]
+    hidden_activation: ${act:relu}
+    output_activation: ${act:tanh}
+    state_dependent_std: true
+    # [low, high] bounds the state-dependent std with a sigmoid; null keeps softplus(tanh).
+    std_range: null
+    # gSDE noise-matrix settings; all ignored unless `rl_alg.use_sde`. `sde_feature_norm`
+    # keeps the exploration std tied to the noise matrix rather than the latent magnitude
+    # and should stay on whenever gSDE is.
+    use_sde: ${rl_alg.use_sde}
+    sde_log_std_init: 0.0
+    sde_feature_norm: true
+    sde_use_expln: false
+    sde_log_std_max: null
+    sde_learn_features: true
+  critic_hidden_sizes: [512, 512]
+
+alg:
+  agent:
+    # Explore the same way at eval as in training.
+    noise_repeat_steps: ${rl_alg.noise_repeat_steps}
+    use_sde: ${rl_alg.use_sde}
+
+rl_alg:
+  _target_: platoltl.rl.ppo.PPO
+  name: ppo
+  num_steps: 64
+  num_minibatches: 4
+  update_epochs: 5
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  ent_coef: 0.003
+  # Each pass of the final stage's success gate at `ent_anneal_threshold` takes `ent_coef` one
+  # step of ent_coef / ent_anneal_steps toward 0; 0 steps holds it.
+  ent_anneal_steps: 0
+  ent_anneal_threshold: null
+  vf_coef: 0.5
+  lr: 5e-4
+  max_grad_norm: 1.0
+  adam_eps: 1e-8
+  anneal_lr: false
+  # Hold the exploration noise for this many env steps; 1 is per-step i.i.d. `use_sde` swaps
+  # the held plain noise for a state-dependent noise matrix and reuses the same hold count.
+  noise_repeat_steps: 1
+  use_sde: false
+  # Cross-window λ of the held factor's chunk-aligned advantage (λ = 1 inside a hold window).
+  # null scores the held factor with `gae_lambda`; a value needs noise_repeat_steps > 1.
+  held_gae_lambda: null

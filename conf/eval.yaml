@@ -1,0 +1,19 @@
+defaults:
+  - experiment: go1_rgb_zone_env.yaml
+  - hydra: simple
+  - _self_
+
+run: tmp
+# Eval never truncates a stalled episode, whatever the training config set.
+env:
+  progress_timeout: null
+eval:
+  # `formulas` sizes the alphabet to the formula set; `declared` uses `env.alphabet_counts`, which
+  # a comparison across formula sets needs. See `platoltl.utils.hydra_utils.resolve_alphabet_counts`.
+  alphabet: formulas
+  num_episodes: 512
+  greedy: false
+  models_per_batch: all
+  formulas_per_batch: all
+  episodes_per_batch: all
+  checkpoint_step: null

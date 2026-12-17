@@ -1,0 +1,56 @@
+# @package __global__
+
+model:
+  _target_: platoltl.rl.sac_model.SACModel
+  _recursive_: false
+  actor:
+    _target_: platoltl.rl.actor.sac_continuous_actor.SACContinuousActor
+    hidden_sizes: [512, 512]
+    log_std_min: -5.0
+    log_std_max: 0.0
+    use_epsilon: true
+    tanh_scale: 1.0
+    squash: true
+  critic_hidden_sizes: [512, 512]
+  alpha_init: 0.005
+  use_distributional_critic: true
+  v_min: -1.5
+  v_max: 1.5
+  nr_atoms: 101
+
+alg:
+  agent:
+    noise_repeat_steps: ${rl_alg.noise_repeat_steps}
+
+rl_alg:
+  _target_: platoltl.rl.sac.SAC
+  name: sac
+  buffer_size_per_env: 8192
+  batch_size: 2048
+  learning_starts: 5000
+  gamma: 0.995
+  tau: 0.005
+  lr_actor: 3e-4
+  lr_critic: 3e-4
+  lr_alpha: 3e-4
+  target_entropy: 0.0
+  nr_critic_updates_per_policy_update: 2
+  nr_policy_updates_per_step: 1
+  max_grad_norm: 1.0
+  adam_eps: 1e-8
+  adam_b2: 0.99
+  n_steps: 64
+  n_steps_stride: 32
+  noise_repeat_steps: 10
+  use_reward_scaling: false
+  backbone_gradient: [actor, critic]
+  use_per: true
+  per_alpha: 0.6
+  per_beta_start: 0.4
+  per_beta_end: 1.0
+  per_eps: 1.0e-6
+  per_beta_end_timesteps: 1e8
+  deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+  auto_tune_alpha: true
+  epsilon_explore_floor: 0.5
+  epsilon_explore_confidence_threshold: 2.0

@@ -1,0 +1,12 @@
+defaults:
+  - experiment: go1_rgb_zone_env.yaml
+  - hydra: simple
+  - _self_
+
+run: tmp
+use_precomputed_curriculum: true
+policy: "teleop" # "teleop", "random" or "model"
+time_scale: 1.0
+print_debug: false
+model_index: 0
+greedy: false

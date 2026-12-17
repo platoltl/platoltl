@@ -1,0 +1,15 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.rgb_zone_env.curriculum.make
+  path: finite_6
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  zone_rgb_offset: 0.0
+  datasets:
+    # The 6 most separated colours in the domain. Fixed `seed`: one palette per run.
+    rgb:
+      - _target_: platoltl.environments.datasets.FarthestPoints
+        num_samples: 6
+        seed: 0

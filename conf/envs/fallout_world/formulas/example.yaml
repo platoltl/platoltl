@@ -1,0 +1,6 @@
+# @package __global__
+
+# Single-formula set for trajectory-figure rendering. Derived alphabet: {loc: 3, rad: 1}.
+formulas:
+  # Three-target patrol, never irradiated.
+  - "GF _loc_0_ & GF _loc_1_ & GF _loc_2_ & G !_rad_0_"

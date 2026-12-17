@@ -1,0 +1,20 @@
+# @package __global__
+# Potential-based reward shaping.
+reward_shaping:
+  enabled: true
+  scale_reach: 0.4
+  scale_avoid: 0.1
+  reach_same_seq: false
+  conj_smoothing: 0.0
+  disj_smoothing: 0.0
+  cap_potentials: false
+rl_alg:
+  kappa_q: 0.1
+  kappa_lambda: 0.03
+  kappa_min: 0.1
+  kappa_max: 10.0
+  kappa_n_min: 1
+  calibrate_g_tilde: true
+  calibrate_kappa: true
+model:
+  use_sparse_critic: false

@@ -1,0 +1,210 @@
+[project]
+authors = [
+    { name = "Jacques Cloete", email = "jacques@robots.ox.ac.uk" },
+    { name = "Mathias Jackermeier", email = "mathias.jackermeier@outlook.com" },
+]
+name = "platoltl"
+requires-python = ">=3.12,<3.13"
+version = "1.0.0"
+dependencies = [
+    "optax>=0.2.6,<0.3",
+    "equinox>=0.13.2,<0.14",
+    "distrax>=0.1.7,<0.2",
+    "jax>=0.7.2,<0.8",
+    "graphviz>=0.21,<0.22",
+    "jraph<=0.0.6dev0",
+    "mujoco-mjx>=3.11.0,<4",
+]
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = [
+    "linux-64",
+    "linux-aarch64",
+    # `__cuda=12` variants, selected by the `gpu` feature. An environment's platforms are the
+    # intersection of its features', so `cpu` pins the plain pair to keep cuda out of `default`.
+    { name = "linux-64-cuda", platform = "linux-64", cuda = "12" },
+    { name = "linux-aarch64-cuda", platform = "linux-aarch64", cuda = "12" },
+]
+
+[tool.pixi.tasks]
+# `--dist loadfile` is required, not a tuning choice: several modules share per-file state
+# (a working directory, a cached fixture), and splitting one across workers fails them.
+# `-n 12` on a 24-core box beats `-n auto`, which oversubscribes XLA's own thread pools.
+# `pixi run test [workers] [-- pytest args]`.
+test = { args = [{ arg = "workers", default = "12" }], cmd = "pytest test/ -n {{ workers }} --dist loadfile -m 'not slow'" }
+test-full = { args = [{ arg = "workers", default = "12" }], cmd = "pytest test/ -n {{ workers }} --dist loadfile" }
+
+[tool.pixi.dependencies]
+ruff = ">=0.11.13,<0.12"
+python-dotenv = ">=1.1.0,<2"
+jupyter = ">=1.1.1,<2"
+pygame = ">=2.6.1,<3"
+matplotlib = ">=3.10.6,<4"
+hydra-core = ">=1.3.2,<2"
+pandas = ">=2.3.3,<3"
+seaborn = ">=0.13.2,<0.14"
+pytest = ">=8.4.2,<9"
+pytest-xdist = ">=3.6.1,<4"
+joblib = ">=1.5.2,<2"
+tqdm = ">=4.67.1,<5"
+scikit-learn = ">=1.8.0,<2"
+# Imported directly by platoltl.utils.stats (scipy.stats.bootstrap). Previously present
+# only transitively via scikit-learn/jax; declared explicitly so dropping either of
+# those can't silently remove it.
+scipy = ">=1.16.2,<2"
+sympy = ">=1.14.0,<2"
+# spot is scoped to linux-64 only (see [tool.pixi.target.linux-64.dependencies]).
+# conda-forge has no spot >=2.14 for linux-aarch64 — only spot 2.12 on py3.9, but
+# we require Python 3.12. spot is only used by the ltl2action algorithm
+# (src/platoltl/alg/ltl2action/closure/formula_closure.py); other algorithms work
+# without it. ltl2action is therefore unusable on aarch64 for now.
+wandb = ">=0.23.1,<0.24"
+pyqt = ">=5.15.11,<6"
+
+[tool.pixi.target.linux-64.dependencies]
+# Only available on linux-64 — see the comment above where it would otherwise live.
+spot = ">=2.14.4,<3"
+
+[tool.pixi.feature.gpu]
+platforms = ["linux-64-cuda", "linux-aarch64-cuda"]
+
+[tool.pixi.feature.gpu.pypi-dependencies]
+jax = { version = "*", extras = ["cuda12"] }
+
+# MJX's warp backend (env.mjx_impl=warp) runs through the mujoco_warp/warp copies VENDORED
+# under mujoco.mjx.third_party, which only import against this exact warp-lang version (the
+# `mujoco-mjx[warp]` pin). 1.17 breaks the vendored shim; the pip `mujoco-warp` package is unused.
+# Scoped to linux-64: the aarch64 wheel needs manylinux_2_34, above pixi's glibc baseline there.
+[tool.pixi.feature.gpu.target.linux-64.pypi-dependencies]
+warp-lang = "==1.14.0"
+
+# JAX_PLATFORMS is set explicitly so a nested `pixi run` from the `default` env (which exports
+# JAX_PLATFORMS=cpu) cannot leak CPU-only into a GPU env, and a broken CUDA install raises at
+# startup instead of falling back to CPU. "cpu" must stay in the list: the training loop's
+# metric callback (`jax.io_callback`) needs a local CPU device.
+# The memory fraction leaves room outside XLA's pool for warp's module-load transient.
+[tool.pixi.feature.gpu.activation]
+env = { XLA_PYTHON_CLIENT_MEM_FRACTION = "0.85", JAX_PLATFORMS = "cuda,cpu" }
+
+# On linux-aarch64 the bundled nvidia-* wheels (cuSPARSE, cuBLAS, etc.) don't get
+# wired into the dynamic linker by pixi's activation, so jax's CUDA plugin fails
+# with `cuSPARSE library was not found`. Prepend each nvidia/<lib>/lib dir to
+# LD_LIBRARY_PATH explicitly. linux-64 doesn't need this because conda places the
+# CUDA libs at $CONDA_PREFIX/lib/ directly.
+[tool.pixi.feature.gpu.target.linux-aarch64.activation]
+env = { LD_LIBRARY_PATH = "$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cublas/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cuda_cupti/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cuda_nvcc/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cuda_runtime/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cudnn/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cufft/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cusolver/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/cusparse/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/nccl/lib:$CONDA_PREFIX/lib/python3.12/site-packages/nvidia/nvjitlink/lib:$LD_LIBRARY_PATH" }
+
+[tool.pixi.feature.gpu-deterministic.activation]
+env = { XLA_FLAGS = "--xla_gpu_deterministic_ops=true", PLATOLTL_DETERMINISTIC = "true" }
+
+# `cpu` feature: state outright that this env has no accelerator. The env carries no
+# CUDA-enabled jaxlib, so JAX always fell back to CPU here anyway -- saying so up front
+# just stops it probing for a GPU it cannot use and warning that it found one ("An NVIDIA
+# GPU may be present ... Falling back to cpu", on every single run).
+#
+# ⚠ Scoped to this env on purpose, NOT applied via `local` (which the GPU envs also
+# include): a training run that silently lands on CPU is ~50x slower with nothing else to
+# notice. Suppress the notice where it is expected; never where it is news. The GPU envs
+# no longer rely on that notice at all -- they pin JAX_PLATFORMS="cuda,cpu" and raise
+# instead (see the `gpu` feature above), which is also what stops this var leaking in.
+[tool.pixi.feature.cpu]
+# Excludes the cuda platforms declared in [tool.pixi.workspace] from this feature's envs.
+platforms = ["linux-64", "linux-aarch64"]
+
+[tool.pixi.feature.cpu.activation]
+env = { JAX_PLATFORMS = "cpu" }
+
+# `local` feature: editable platoltl install for local development (live source
+# reload). Included by every env.
+[tool.pixi.feature.local.pypi-dependencies]
+platoltl = { path = ".", editable = true }
+
+[tool.pixi.environments]
+default = ["local", "cpu"]
+gpu = ["gpu", "local"]
+gpu-deterministic = ["gpu", "gpu-deterministic", "local"]
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+ignore = [
+    "B018", # Useless statement (used in notebooks)
+    "D100", # Missing docstring in public module
+    "E402", # Module level import not at top of file (used in notebooks)
+    "E501", # Line too long
+    "E731", # Do not assign a lambda expression, use a def
+    "B008", # Do not perform function calls in argument defaults
+    # Flags a closure over a loop variable even when the callee invokes it before the next
+    # iteration. The eager higher-order call (`_filter_groups`, `jax.tree.map`) is the
+    # dominant idiom here, so every hit is a false positive.
+    "B023", # Function definition does not bind loop variable
+    # An override must keep the parameter names of the method it implements, whether or not
+    # this particular body reads them.
+    "ARG002", # Unused method argument
+    # Statement, branch and return counts. A training step, a renderer and an LDBA lexer are
+    # each long because the thing they describe is long; splitting them to hit a number costs
+    # more than it buys.
+    "PLR0911", # Too many return statements
+    "PLR0912", # Too many branches
+    "PLR0915", # Too many statements
+]
+select = [
+    # pyflakes
+    "F",
+    # pycodestyle
+    "E",
+    "W",
+    # flake8-builtins
+    "A",
+    # flake8-bugbear
+    "B",
+    # flake8-comprehensions
+    "C4",
+    # flake8-simplify
+    "SIM",
+    # flake8-unused-arguments
+    "ARG",
+    # pylint
+    "PL",
+    # tidy
+    "TID",
+    # isort,
+    "I",
+    # pep8-naming
+    "N",
+    # pyupgrade
+    "UP",
+]
+
+# Test idioms. A literal in an assertion is the expected value, and naming it hides what the
+# test claims; a dimension name (`N`, `E_pad`) is the notation the code under test uses; a
+# stub standing in for a real callee keeps the full signature whether or not it reads it.
+[tool.ruff.lint.per-file-ignores]
+"test/**" = [
+    "PLR2004", # Magic value used in comparison
+    "N803",    # Argument name should be lowercase
+    "N806",    # Variable in function should be lowercase
+    "ARG001",  # Unused function argument
+]
+# A benchmark names its shapes the way the op it times names them: `N`, `E_pad`, `BATCH_PPO`.
+"scripts/benchmark/**" = [
+    "N803", # Argument name should be lowercase
+    "N806", # Variable in function should be lowercase
+]
+
+[tool.ruff.lint.pylint]
+# Hydra instantiates networks and samplers from config, so a constructor takes one argument
+# per declared hyperparameter.
+max-args = 12
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: takes seconds, not milliseconds — deselected by `pixi run test`, included by `test-full`",
+]

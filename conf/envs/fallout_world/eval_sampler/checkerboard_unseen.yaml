@@ -1,0 +1,14 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.fallout_world.eval_sampler.make
+  # The half of the world training never saw, and thresholds interleaved between the trained ones.
+  # Both grids disagree with the domain's own spacing, which is what is being evaluated.
+  datasets:
+    thr:
+      - _target_: platoltl.environments.datasets.Grid
+        n: 13
+        parity: 1
+    coord:
+      - _target_: platoltl.environments.datasets.Grid
+        parity: 1

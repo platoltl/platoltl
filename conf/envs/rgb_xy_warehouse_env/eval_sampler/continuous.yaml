@@ -1,0 +1,8 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.rgb_xy_warehouse_env.eval_sampler.make
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    rgb: null
+    pos: null

@@ -1,0 +1,16 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/x2_drones_env/env: x2_drones_env
+  - /envs/x2_drones_env/backbone: struct_ltl
+  # Reach-avoid only: the reach-stay rungs are held back until the drones' reach-stay failure
+  # modes are understood.
+  - /envs/x2_drones_env/curriculum: reach_avoid
+  - /envs/x2_drones_env/env_net: mlp
+  - /envs/x2_drones_env/eval_sampler: continuous
+  - /envs/x2_drones_env/formulas: finite
+  - /envs/x2_drones_env/prop_emb: plato
+  - /envs/x2_drones_env/rl_alg: ppo
+  - /envs/x2_drones_env/reward_shaping: disabled
+  - _self_

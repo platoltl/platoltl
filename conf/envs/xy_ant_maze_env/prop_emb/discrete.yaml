@@ -1,0 +1,15 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: discrete
+    prop_emb_label: discrete
+    discrete:
+      # Bin centres, one pipeline per domain. Rows multiply across a predicate's arguments.
+      bins:
+        xy:
+          # The centre of every 0.8 m cell of the maze interior; half the spacing sits inside `tol`.
+          - _target_: platoltl.environments.datasets.Grid
+            n: [50, 35]
+            offset: [-19.6, -13.6]
+            interval: 0.8

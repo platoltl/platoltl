@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "PlatoLTL"
+repository-code: "https://github.com/platoltl/platoltl"
+license: MIT
+authors:
+  - family-names: Cloete
+    given-names: Jacques
+  - family-names: Jackermeier
+    given-names: Mathias
+  - family-names: Havoutis
+    given-names: Ioannis
+  - family-names: Abate
+    given-names: Alessandro
+preferred-citation:
+  type: article
+  title: "PlatoLTL: Scaling LTL-Guided Multi-Task RL"
+  journal: "arXiv:2601.22891"
+  year: 2026
+  url: "https://arxiv.org/abs/2601.22891"
+  authors:
+    - family-names: Cloete
+      given-names: Jacques
+    - family-names: Jackermeier
+      given-names: Mathias
+    - family-names: Havoutis
+      given-names: Ioannis
+    - family-names: Abate
+      given-names: Alessandro

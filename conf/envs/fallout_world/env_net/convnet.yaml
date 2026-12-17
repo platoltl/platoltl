@@ -1,0 +1,15 @@
+# @package __global__
+
+# Single-stream world-frame net, full resolution through the whole trunk.
+
+model:
+  env_net:
+    _target_: platoltl.networks.conv_net.ConvNet
+    channels: [32, 32, 16, 4]
+    kernel_size: [[3, 3], [3, 3], [3, 3], [1, 1]]
+    stride: [[1, 1], [1, 1], [1, 1], [1, 1]]
+    # Same padding on the 3x3 layers, so the flatten stays 21x21 and grid cell (i, j) keeps a
+    # fixed index in it. The 1x1 final layer is the bottleneck: channels, not resolution.
+    padding: [1, 1, 1, 0]
+    activation: ${act:relu}
+    final_layer_activation: false

@@ -1,0 +1,34 @@
+# @package __global__
+
+defaults:
+  - /envs/go1_rgb_zone_env/pretrain_controller/rl_alg: ppo
+  - _self_
+
+# Where the trained controller is written, relative to data/. The same string
+# `env.controller_path` names in env/go1_rgb_zone_env.yaml.
+out: Go1RGBZoneEnv/controllers/go1.eqx
+
+task:
+  _target_: platoltl.environments.go1_rgb_zone_env.go1_joystick.make_task
+  max_steps_in_episode: 1000
+  # Integration step, and the controller period `timestep * sim_substeps` composes into. The
+  # artifact records `dt`, and an env deploying it must step the controller at that same period.
+  timestep: 0.004
+  sim_substeps: 5
+  dt: 0.02
+  # The command envelope the controller is trained over. It must contain the zone env's action
+  # space (env.max_speed, env.max_angular_velocity) with margin: a command outside it runs the
+  # controller off-distribution.
+  max_speed: 1.8
+  max_angular_velocity: 2.0
+
+model:
+  _target_: platoltl.environments.go1_rgb_zone_env.go1_locomotion_model.Go1LocomotionModel
+  actor_hidden_sizes: [512, 256, 128]
+  critic_hidden_sizes: [512, 256, 128]
+
+save:
+  _target_: platoltl.environments.go1_rgb_zone_env.go1_locomotion_model.save_controller
+
+# Task metrics reported alongside the generic ones, each averaged over the batch.
+log_metrics: [tracking_lin_vel, tracking_ang_vel]

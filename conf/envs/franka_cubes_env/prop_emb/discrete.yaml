@@ -1,0 +1,22 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: discrete
+    prop_emb_label: discrete
+    discrete:
+      # Bin centres, one pipeline per domain. Rows multiply across a predicate's arguments.
+      bins:
+        pos:
+          - _target_: platoltl.environments.datasets.Grid
+            n: 11
+        # Not a grid: an RPY lattice puts several centres on one rotation, leaving those rows
+        # unreachable. Farthest-point sampling separates by geodesic angle.
+        rot:
+          - _target_: platoltl.environments.datasets.FarthestPoints
+            num_samples: 2048
+            # Must stay well above `num_samples`: a pool near it degenerates to a uniform draw.
+            num_candidates: 20000
+        rgb:
+          - _target_: platoltl.environments.datasets.Grid
+            n: 11

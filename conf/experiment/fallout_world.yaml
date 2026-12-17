@@ -1,0 +1,20 @@
+# @package __global__
+
+defaults:
+  # `env` first: it declares the alphabet, and a later group must be able to override it.
+  - /envs/fallout_world/env: fallout_world
+  - /envs/fallout_world/backbone: struct_ltl
+  # Reach-avoid only, to match `formulas`: the reach-stay stages train a distribution the
+  # evaluation never scores, and stage 6's reach-stay bias skews the reach-avoid measurement.
+  - /envs/fallout_world/curriculum: reach_avoid
+  - /envs/fallout_world/env_net: convnet_ego
+  - /envs/fallout_world/eval_sampler: continuous
+  - /envs/fallout_world/formulas: finite
+  - /envs/fallout_world/prop_emb: plato
+  - /envs/fallout_world/rl_alg: ppo
+  - /envs/fallout_world/reward_shaping: disabled
+  - _self_
+
+record:
+  # Playback rate for recorded video; the gridworld has no `dt` to derive one from.
+  steps_per_second: 6

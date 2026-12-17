@@ -1,0 +1,22 @@
+# @package __global__
+
+# Infinite-horizon (Buchi / GF) eval set. `return` is the accumulated accepting-visit count,
+# not a 0/1 success rate. No formula admits an accepting self-loop, so visits count cycles, not
+# steps parked in a satisfying pose: recurrent conjunctions close on distinct instances of one
+# predicate (never co-satisfiable — one gripper), and the pos/rot lap is ordered.
+# Derived alphabet: {pos: 4, rot: 2, has: 2}.
+formulas:
+  # Four-ball free patrol.
+  - "GF _pos_0_ & GF _pos_1_ & GF _pos_2_ & GF _pos_3_"
+  # Three-ball patrol under a standing keepout; the first sweep must run ball 0 then 1 then 2.
+  - "GF _pos_0_ & GF _pos_1_ & GF _pos_2_ & G !_pos_3_ & (!_pos_1_ U _pos_0_) & (!_pos_2_ U _pos_1_)"
+  # Recurrent ordered lap interleaving pos and rot legs, under a standing keepout.
+  - "GF (_pos_0_ & F (_rot_0_ & F (_pos_1_ & F _rot_1_))) & G !_pos_2_"
+  # Role flip: visit ball 0 or 1 before the first pick; both are keepouts whenever the cube is
+  # held; cycle balls 2 and 3 with the held cube.
+  - "(!_has_0_ U (_pos_0_ | _pos_1_)) & GF (_has_0_ & _pos_2_) & GF (_has_0_ & _pos_3_) & G !(_has_0_ & (_pos_0_ | _pos_1_))"
+  # Two-colour alternation: carry colour 0 to ball 0, colour 1 to ball 1, forever; one gripper
+  # forces a release and re-pick every half-cycle.
+  - "GF (_has_0_ & _pos_0_) & GF (_has_1_ & _pos_1_)"
+  # Recurrent pick and release; every carry obliges the ordered ball-0-then-ball-1 delivery run.
+  - "GF _has_0_ & GF !_has_0_ & G (_has_0_ => F (_pos_0_ & F _pos_1_))"

@@ -1,0 +1,18 @@
+# @package __global__
+
+# Infinite-horizon (Buchi / GF) eval set. `return` is the accumulated accepting-visit
+# count, not a 0/1 success rate. No formula admits an accepting self-loop, so visits
+# count patrol laps, not steps parked in a satisfying cell.
+formulas:
+  # Patrol locs 2/3; every irradiation obliges the loc 0 then loc 1 sequence.
+  - "G (_rad_0_ => F (_loc_0_ & F _loc_1_)) & GF _loc_2_ & GF _loc_3_"
+  # Three-target patrol, never irradiated.
+  - "GF _loc_0_ & GF _loc_1_ & GF _loc_2_ & G !_rad_0_"
+  # Recurrent ordered lap of four targets, never irradiated.
+  - "GF (_loc_0_ & F (_loc_1_ & F (_loc_2_ & F _loc_3_))) & G !_rad_0_"
+  # Six-target patrol.
+  - "GF _loc_0_ & GF _loc_1_ & GF _loc_2_ & GF _loc_3_ & GF _loc_4_ & GF _loc_5_"
+  # Recurrent dip: enter the field, visit loc 0, leave the field, visit loc 1.
+  - "GF (_rad_0_ & F (_loc_0_ & F (!_rad_0_ & F _loc_1_)))"
+  # Patrol including the field; each irradiation forbids both targets until loc 2.
+  - "GF _rad_0_ & GF _loc_0_ & GF _loc_1_ & G (_rad_0_ => (!(_loc_0_ | _loc_1_) U _loc_2_))"

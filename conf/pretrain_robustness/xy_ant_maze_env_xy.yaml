@@ -1,0 +1,8 @@
+# @package __global__
+
+defaults:
+  # The deployment env: the artifact records its command frame, controller and maze geometry, and
+  # an env loading it must match them.
+  - /envs/xy_ant_maze_env/env: xy_ant_maze_env
+  - /envs/xy_ant_maze_env/pretrain_robustness: xy
+  - _self_

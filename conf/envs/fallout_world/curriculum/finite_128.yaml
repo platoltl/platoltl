@@ -1,0 +1,16 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.fallout_world.curriculum.make
+  path: finite_128
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  datasets:
+    thr: null
+    # Every cell of the world, then the 128 farthest apart. Fixed `seed`: one palette per run.
+    coord:
+      - _target_: platoltl.environments.datasets.Grid
+      - _target_: platoltl.environments.datasets.FarthestPoints
+        num_samples: 128
+        seed: 0

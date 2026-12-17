@@ -1,0 +1,9 @@
+# @package __global__
+
+formulas:
+  - "FG _at_0_"
+  - "FG _at_0_ & F (_at_1_ & F _at_2_)"
+  - "FG _at_0_ & G !_at_1_"
+  - "G ((_at_0_ | _at_1_) => F _at_2_) & FG (_at_0_ | _at_3_)"
+  - "GF _at_0_ & GF _at_1_"
+  - "GF _at_0_ & GF _at_1_ & GF _at_2_ & G !_at_3_"

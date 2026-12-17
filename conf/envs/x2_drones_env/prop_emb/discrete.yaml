@@ -1,0 +1,17 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: discrete
+    prop_emb_label: discrete
+    discrete:
+      # Bin centres, one pipeline per domain. Rows multiply across a predicate's arguments.
+      bins:
+        pos:
+          - _target_: platoltl.environments.datasets.Grid
+            n: 11
+        # `rot` counts 0, which drops its propositions but not the domain, and every domain must
+        # carry bins. The rows are never indexed, so the lattice is the smallest legal one.
+        rot:
+          - _target_: platoltl.environments.datasets.Grid
+            n: 2

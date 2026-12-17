@@ -1,0 +1,14 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.fallout_world.curriculum.make
+  path: continuous
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    thr: null
+    # `coord` is integral and spans the grid, so the whole domain is already every cell; a `Grid`
+    # here would restate the world's size.
+    coord: null

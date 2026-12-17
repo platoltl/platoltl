@@ -1,0 +1,14 @@
+name: deep_ltl
+
+wrap_env:
+  _target_: platoltl.alg.common.wrappers.utils.wrap_env
+
+agent:
+  _target_: platoltl.alg.common.agent.automaton_agent.AutomatonAgent.instantiate
+  vmap_choose_sequences: true
+  noise_repeat_steps: 1
+
+preprocess_formulas:
+  _target_: platoltl.alg.common.reach_avoid.utils.preprocessing.preprocess_graph_formulas
+  # Sequence-extraction heuristic; see compute_sequences for the three modes.
+  avoid_sets: regressions

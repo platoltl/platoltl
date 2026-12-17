@@ -1,0 +1,12 @@
+# @package __global__
+
+model:
+  env_net:
+    _target_: platoltl.networks.rgb_lidar_conv_net.RGBLidarConvNet
+    channels: [32, 64]
+    kernel_size: 5
+    proprio_hidden_sizes: []
+    proprio_out_size: 128
+    fusion_hidden_sizes: []
+    fusion_out_size: 512
+    activation: ${act:relu}

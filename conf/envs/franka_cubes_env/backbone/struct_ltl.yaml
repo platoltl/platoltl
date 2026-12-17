@@ -1,0 +1,31 @@
+# @package __global__
+
+defaults:
+  - /alg: struct_ltl
+  - _self_
+
+model:
+  backbone:
+    _target_: platoltl.alg.struct_ltl.backbone.StructLTLBackbone
+    _recursive_: false
+    deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+    normalize_goal_params: false
+    sequence:
+      embedding_dim: 32
+      clause_mlp:
+        _target_: platoltl.networks.deep_sets.AggregatorDeepSets
+        aggregators: ["sum"]
+        hidden_sizes: []
+        out_size: 32
+        activation: ${act:relu}
+      disjunct_mlp:
+        _target_: platoltl.networks.deep_sets.AggregatorDeepSets
+        aggregators: ["sum"]
+        hidden_sizes: []
+        out_size: 32
+        activation: ${act:relu}
+      encoder: attention
+      attention:
+        _target_: platoltl.networks.alibi_attention.ALiBiAttention
+        hidden_dim: 64
+        alibi_slope: 5.0

@@ -1,0 +1,29 @@
+# @package __global__
+
+env:
+  name: FalloutWorld
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set.
+  alphabet_counts:
+    rad: 1
+    loc: 6
+  # The world is `grid_size` x `grid_size` cells. Stated here because the curriculum and eval
+  # sampler interpolate it: a `loc` names a cell. Must be odd -- the agent starts at the centre.
+  grid_size: 21
+  exteroception: topdown
+  max_steps_in_episode: 500
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 5e7
+  # `total_timesteps` is the aggregate across envs, so this divides the gradient-update count.
+  # Paired with `num_steps` to hold the fleet-standard 131072 rollout batch.
+  num_envs: 2048
+
+save_freq: 5e5

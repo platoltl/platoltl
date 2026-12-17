@@ -1,0 +1,19 @@
+# @package __global__
+
+# A set written to sit outside the alphabet this environment declares (`{has: 4, xy: 4}`), so that
+# an eval sizing its alphabet to the formula set (`eval.alphabet: formulas`) is forced across a
+# boundary in two directions the shipped sets do not reach:
+#
+# * `xy: 6` exceeds the declared 4. `xy` is artificial (`supply=None`), so nothing bounds how many
+#   a task may name. The same on `has` would be unsatisfiable -- `has` is real and bounded by
+#   `num_colors`, which `validate_supply` enforces.
+# * `has: 0` -- no formula names a colour. A predicate the task never mentions must still be
+#   admitted, keeping its network.
+#
+# Kept in `conf/` rather than inlined in the test because the eval CSV is tagged with the formulas
+# group name (`get_formulas_tag` reads Hydra's runtime choices), so an inline list would land in a
+# file named after whichever group it overrode.
+formulas:
+  - "F (_xy_0_ & F (_xy_1_ & F _xy_2_))"
+  - "!(_xy_3_ | _xy_4_) U _xy_5_"
+  - "F (_xy_0_ & F _xy_5_)"

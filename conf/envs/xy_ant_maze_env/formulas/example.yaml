@@ -1,0 +1,17 @@
+# @package __global__
+
+# Single-formula set for trajectory-figure rendering, on a pinned goal layout. Derived alphabet:
+# {xy: 6}.
+formulas:
+  # Eight-stop chain over all six goals, revisiting 0 and 2.
+  - "F (_xy_0_ & F (_xy_1_ & F (_xy_2_ & F (_xy_5_ & F (_xy_3_ & F (_xy_4_ & F (_xy_0_ & F _xy_2_)))))))"
+
+# Free-cell centres (clearance 2 m). No two are joined by a straight line the torso fits along.
+fixed_params:
+  xy:
+    0: [10.0, 8.0]
+    1: [2.0, 12.0]
+    2: [-6.0, 8.0]
+    3: [10.0, -8.0]
+    4: [18.0, -4.0]
+    5: [-18.0, -12.0]

@@ -1,0 +1,27 @@
+# @package __global__
+
+# Two-stream net: a thin full-resolution world trunk (position routing) plus a 9x9
+# egocentric crop stream (local hazard geometry).
+
+env:
+  # The network reads the crop, so it sets the mode that produces one; a mismatch is silent.
+  exteroception: topdown_ego
+  ego_radius: 4
+
+model:
+  env_net:
+    _target_: platoltl.networks.topdown_ego_conv_net.TopdownEgoConvNet
+    world:
+      channels: [8, 8, 2]
+      kernel_size: [[3, 3], [3, 3], [1, 1]]
+      stride: [[1, 1], [1, 1], [1, 1]]
+      padding: [1, 1, 0]
+      activation: ${act:relu}
+      final_layer_activation: false
+    ego:
+      channels: [16, 16, 4]
+      kernel_size: [[3, 3], [3, 3], [1, 1]]
+      stride: [[1, 1], [1, 1], [1, 1]]
+      padding: [1, 1, 0]
+      activation: ${act:relu}
+      final_layer_activation: false

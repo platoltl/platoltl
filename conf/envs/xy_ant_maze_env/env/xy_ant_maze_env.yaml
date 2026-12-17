@@ -1,0 +1,33 @@
+# @package __global__
+
+env:
+  name: XYAntMazeEnv
+  # Instances per predicate a task may name. A default, overridable by a curriculum, a run
+  # override or an eval formula set.
+  alphabet_counts:
+    xy: 6
+  exteroception: partial
+  # "world": the action is a world-frame planar velocity. "body": a heading-frame (v_x, v_y, omega).
+  # Changes the action width, so a model trained under one does not load under the other.
+  command_frame: world
+  # Weights for the locomotion policy the LTL policy commands, written by
+  # scripts/train/pretrain_controller.py. Relative to data/; null applies zero torque, so no task
+  # is learnable.
+  controller_path: XYAntMazeEnv/controllers/ant.eqx
+  # Learned `xy` robustness artifact, relative to data/; null uses the Euclidean margin. Must be
+  # collected under this env's command_frame and controller, or loading raises.
+  xy_metric_path: null
+  max_steps_in_episode: 1000
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 2e8
+  num_envs: 2048
+
+save_freq: 1e6

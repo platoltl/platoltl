@@ -1,0 +1,32 @@
+# @package __global__
+
+defaults:
+  - /envs/xy_ant_maze_env/pretrain_controller/rl_alg: ppo
+  - _self_
+
+# Where the trained controller is written, relative to data/. The string
+# `env.controller_path` names in env/xy_ant_maze_env.yaml.
+out: XYAntMazeEnv/controllers/ant.eqx
+
+task:
+  _target_: platoltl.environments.xy_ant_maze_env.ant_joystick.make_task
+  max_steps_in_episode: 1000
+  # The artifact records `dt` (= timestep * sim_substeps); the maze env must step the
+  # controller at the same period.
+  timestep: 0.01
+  sim_substeps: 2
+  dt: 0.02
+  # Command envelope. Must contain the maze env's (max_lin_vel, max_ang_vel) with margin.
+  max_lin_vel: 2.2
+  max_ang_vel: 2.0
+
+model:
+  _target_: platoltl.environments.xy_ant_maze_env.ant_locomotion_model.AntLocomotionModel
+  actor_hidden_sizes: [256, 256, 128]
+  critic_hidden_sizes: [256, 256, 128]
+
+save:
+  _target_: platoltl.environments.xy_ant_maze_env.ant_locomotion_model.save_controller
+
+# Task metrics reported alongside the generic ones, each averaged over the batch.
+log_metrics: [tracking_lin_vel, tracking_ang_vel]

@@ -1,0 +1,6 @@
+defaults:
+  - pretrain_robustness: x2_drones_env_pos
+  - hydra: simple
+  - _self_
+
+seed: 0

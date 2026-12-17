@@ -1,0 +1,13 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.rgb_zone_env.curriculum.make
+  path: 9x9x9
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  zone_rgb_offset: 0.0
+  datasets:
+    rgb:
+      - _target_: platoltl.environments.datasets.Grid
+        n: 9

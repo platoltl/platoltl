@@ -1,0 +1,17 @@
+# @package __global__
+
+curriculum:
+  _target_: platoltl.alg.common.samplers.fallout_world.curriculum.make
+  path: checkerboard
+  stages_to_include: null
+  thresholds: null
+  reach_avoid_only: false
+  datasets:
+    thr:
+      - _target_: platoltl.environments.datasets.Grid
+        n: 13
+        parity: 0
+    # Half the world's cells, by index parity. `checkerboard_unseen` takes the other half.
+    coord:
+      - _target_: platoltl.environments.datasets.Grid
+        parity: 0

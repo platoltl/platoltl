@@ -1,0 +1,8 @@
+# @package __global__
+
+eval_sampler:
+  _target_: platoltl.alg.common.samplers.rgb_zone_env.eval_sampler.make
+  datasets:
+    rgb:
+      - _target_: platoltl.environments.datasets.Grid
+        n: 9

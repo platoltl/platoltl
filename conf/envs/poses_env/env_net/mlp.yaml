@@ -1,0 +1,8 @@
+# @package __global__
+
+model:
+  env_net:
+    _target_: platoltl.networks.mlp.MLP
+    hidden_sizes: [256, 256]
+    out_size: 256
+    activation: ${act:relu}

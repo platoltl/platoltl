@@ -1,0 +1,12 @@
+# @package __global__
+
+# Single-formula set for trajectory-figure rendering. Derived alphabet: {pos: 2, rot: 0, has: 2}.
+formulas:
+  # Two-object sort: colour 0 to bay A, colour 1 to bay B, order free.
+  - "F ((_has_0_ & _pos_0_) & (_pos_0_ U (!_has_0_ & _pos_0_))) & F ((_has_1_ & _pos_1_) & (_pos_1_ U (!_has_1_ & _pos_1_)))"
+
+fixed_params:
+  # z = 0.025 is the resting-cube floor face; the draw keeps the two bays a keepout apart in xy.
+  pos:
+    0: [null, null, 0.025]
+    1: [null, null, 0.025]

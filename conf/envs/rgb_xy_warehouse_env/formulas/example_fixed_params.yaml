@@ -1,0 +1,41 @@
+# @package __global__
+
+# A worked example of a formula set as a task spec: the formulas say what must happen, and
+# `fixed_params` says what some of the instances they name are.
+#
+# The alphabet is set-wide, not per-formula. Formula 1 needs {has: 1, xy: 2} and formula 2 needs
+# {has: 2, xy: 3}, but both run in one world sized to the union, plus the pin on `_xy_3_` below:
+# {has: 2, xy: 4}. So formula 1 runs with a target circle it never names, as a distractor.
+formulas:
+  # Fetch a red object, having first visited `_xy_0_`, and deliver it to `_xy_1_`.
+  - "F (_xy_0_ & F (_has_0_ & F _xy_1_))"
+  # Reach `_xy_0_` carrying the second colour, without passing through `_xy_1_` or `_xy_2_` first.
+  - "!(_xy_1_ | _xy_2_) U (_has_1_ & _xy_0_)"
+
+# What those instances are. A pin is per-instance and whole: one value of the domain's full width
+# (`rgb` is dim 3, `pos` is dim 2). An instance absent from this block is drawn freely.
+fixed_params:
+  # `has` is real (`supply: num_colors`), so the count is bounded by `num_colors` and a set naming
+  # a fifth colour is rejected by `Alphabet.validate_supply` at build time.
+  has:
+    0: [1.0, 0.0, 0.0]   # `_has_0_` is red, every episode
+    # `_has_1_` is absent, so formula 2 must work for whatever second colour the warehouse offers.
+
+  # `xy` is artificial (`supply: null`): a target position only names a place, so a pin defines it.
+  xy:
+    0: [-2.0, -2.0]      # the fetch waypoint, always the same corner
+    # `_xy_1_` and `_xy_2_` are drawn freely, separated from the pins by the `pos` domain's keepout.
+    #
+    # `_xy_3_` is named by no formula. Pinning it is what makes the derived alphabet `xy: 4`:
+    # `counts_from_formulas` unions pinned indices in on the same rule as formula-named ones. This
+    # is how a set places a distractor at a stated spot.
+    #
+    # It is also out of margin. `pos` spans [-3, 3] with `margin: 0.25`, so a free draw comes from
+    # [-2.25, 2.25]; 2.8 is outside that and inside [-3, 3]. Only `low`/`high` bound what a task
+    # may name, so this is a legitimate OOD test rather than a mistake.
+    3: [2.8, 2.8]
+#
+# One caveat on samplers. A pin is checked at two doors: `Alphabet.build_fixed` in Python at setup,
+# and `param_sampling._check_fixed` traced at the draw, which also requires the value to be in the
+# sampler's dataset if it has one. This set is therefore written for `eval_sampler=continuous`; a
+# sampler restricted to a grid would reject both pins above.

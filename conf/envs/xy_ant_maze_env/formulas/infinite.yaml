@@ -1,0 +1,19 @@
+# @package __global__
+
+# Infinite-horizon (Buchi / GF) eval set over the single predicate `xy`. Names 6 xy instances,
+# matching the finite set. `return` here is the accumulated accepting-visit count, not a 0/1
+# success rate. Every recurrent obligation names at least two goals, which one torso cannot hold
+# at once, so visits count patrol cycles rather than steps parked on a goal.
+formulas:
+  # Six-goal patrol.
+  - "G F _xy_0_ & G F _xy_1_ & G F _xy_2_ & G F _xy_3_ & G F _xy_4_ & G F _xy_5_"
+  # Three-goal patrol under two standing keepouts.
+  - "G F _xy_0_ & G F _xy_1_ & G F _xy_2_ & G !(_xy_3_ | _xy_4_)"
+  # Ordered lap 0-1-2-1-0, each stop strictly later, under a standing keepout.
+  - "G F (_xy_0_ & X F (_xy_1_ & X F (_xy_2_ & X F (_xy_1_ & X F _xy_0_)))) & G !_xy_3_"
+  # Two-goal patrol plus a one-off finite tour, under a standing keepout.
+  - "G F _xy_0_ & G F _xy_2_ & F (_xy_4_ & F (_xy_1_ & F _xy_3_)) & G !_xy_5_"
+  # Three-goal patrol; entering goal 3 or 4 forbids goal 0 until goal 1.
+  - "G F _xy_0_ & G F _xy_1_ & G F _xy_2_ & G ((_xy_3_ | _xy_4_) => !_xy_0_ U _xy_1_)"
+  # Two-goal patrol under three standing keepouts.
+  - "G F _xy_0_ & G F _xy_3_ & G !(_xy_1_ | _xy_2_ | _xy_4_)"

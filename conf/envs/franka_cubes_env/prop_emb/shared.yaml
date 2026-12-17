@@ -1,0 +1,12 @@
+# @package __global__
+
+model:
+  backbone:
+    prop_emb_mode: shared
+    prop_emb_label: shared_mlp
+    shared:
+      # One MLP for every predicate type, fed [predicate embedding; args zero-padded to the widest].
+      # Width matches plato.yaml's per-predicate nets.
+      pred_embedding_dim: 8
+      hidden_sizes: [32]
+      activation: ${act:relu}

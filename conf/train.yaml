@@ -1,0 +1,15 @@
+defaults:
+  - experiment: go1_rgb_zone_env.yaml
+  - hydra: training_run
+  - _self_
+
+run: tmp
+num_seeds: 5
+seed_start: 0
+use_precomputed_curriculum: true
+force_resample: true # only applies to precompute script
+checkpoint_freq: null
+
+wandb:
+  project: platoltl
+  use_wandb: false

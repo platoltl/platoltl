@@ -1,0 +1,12 @@
+# @package __global__
+
+eval_sampler:
+  # PosesEnv's, directly: the descriptor and the draw are the same, and only the curriculum's
+  # predicate-type weights differ between the two environments.
+  _target_: platoltl.alg.common.samplers.poses_env.eval_sampler.make
+  datasets:
+    # `null` is the whole domain. Every domain must be named; omitting one would say this silently.
+    # `rot` is named even though the alphabet counts it 0: a count of 0 drops the propositions, not
+    # the declared domain.
+    pos: null
+    rot: null

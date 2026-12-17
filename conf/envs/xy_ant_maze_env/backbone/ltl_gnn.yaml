@@ -1,0 +1,19 @@
+# @package __global__
+
+defaults:
+  - /alg: ltl_gnn
+  - _self_
+
+model:
+  backbone:
+    _target_: platoltl.alg.ltl_gnn.backbone.LTLGNNBackbone
+    _recursive_: false
+    deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+    normalize_goal_params: false
+    sequence:
+      embedding_dim: 32
+      gcn:
+        _target_: platoltl.networks.gcn.GCN
+        deterministic: ${oc.env:PLATOLTL_DETERMINISTIC,null}
+        hidden_sizes: [64, 64]
+        activation: ${act:relu}

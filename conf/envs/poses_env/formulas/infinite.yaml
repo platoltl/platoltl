@@ -1,0 +1,14 @@
+# @package __global__
+
+# Infinite-horizon (Buchi / GF) eval set, sized for the default single-body world: same-type pairs
+# are infeasible with one body, so subgoals pair cross-type (`_pos_i_ & _rot_j_`); bare singles
+# kept. At `env.num_bodies > 1` a same-type pair becomes satisfiable, and this set then leaves
+# that untested.
+# `return` here is the accumulated accepting-visit count, not a 0/1 success rate.
+formulas:
+  - "G F (_pos_0_ & _rot_0_) & G F (_pos_1_ & _rot_1_) & G F (_pos_2_ & _rot_2_)"
+  - "G F (_pos_0_ & _rot_0_) & G F _pos_1_ & G F _rot_1_ & G !_pos_2_"
+  - "G F ((_pos_0_ & _rot_0_) & X F ((_pos_0_ & _rot_1_) & X F ((_pos_1_ & _rot_1_) & X F ((_pos_1_ & _rot_0_) & X F (_pos_0_ & _rot_0_)))))"
+  - "G F (_pos_0_ & _rot_0_) & G F (_pos_1_ & _rot_1_) & F ((_pos_2_ & _rot_2_) & F ((_pos_2_ & _rot_3_) & F (_pos_2_ & _rot_4_)))"
+  - "G F (_pos_0_ & _rot_0_) & G F (_pos_1_ & _rot_1_) & G ((_pos_2_ | _pos_3_ | _rot_2_ | _rot_3_) => !(_pos_0_ | _rot_1_) U (_pos_1_ & _rot_0_))"
+  - "G F (_pos_0_ & _rot_0_) & G F (_pos_1_ & _rot_1_) & G !((_pos_0_ & _rot_2_) | (_pos_0_ & _rot_3_) | (_pos_1_ & _rot_2_) | (_pos_1_ & _rot_3_))"

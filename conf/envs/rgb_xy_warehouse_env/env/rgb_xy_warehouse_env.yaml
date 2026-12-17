@@ -1,0 +1,24 @@
+# @package __global__
+
+env:
+  name: RGBXYWarehouseEnv
+  # Instances per predicate a task may name. A default, overridable by a curriculum
+  # or an eval formula set.
+  alphabet_counts:
+    has: 4
+    xy: 4
+  exteroception: rgb_lidar_grasp
+  max_steps_in_episode: 1000
+  progress_timeout: null
+
+curriculum_wrapper:
+  pooled_window: 512
+  start_stage: 1
+  adopt: 0.1
+  min_coverage: 0.9
+
+rl_alg:
+  total_timesteps: 5e8
+  num_envs: 2048
+
+save_freq: 5e6
